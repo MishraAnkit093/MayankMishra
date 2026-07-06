@@ -1,0 +1,286 @@
+/* Modern Responsive Portfolio CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+.theme {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, .15);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 1rem;
+    z-index: 1000;
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #06d6a0);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.5s ease;
+}
+
+@keyframes bgMove {
+    0% {
+        background-position: 0 50%
+    }
+
+    50% {
+        background-position: 100% 50%
+    }
+
+    100% {
+        background-position: 0 50%
+    }
+}
+
+.container {
+    max-width: 1300px;
+    width: 100%;
+    margin: auto;
+    padding: 50px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1
+}
+
+.left-section {
+    flex: 1;
+}
+
+.right-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Anchors the image to the right side of the split container */
+    align-items: center;
+}
+
+.main-heading {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    background: linear-gradient(90deg, #fff700, #ffb703, #ff4d6d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px
+}
+
+.sub-heading {
+    font-size: 1.4rem;
+    opacity: .95;
+    margin-bottom: 35px
+}
+
+.links-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 18px
+}
+
+/* FORCED CONTAINER SIZING */
+.link-box {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    padding: 15px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .15);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .3);
+    transition: .35s;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+    overflow: hidden;
+}
+
+.link-box:nth-child(odd) {
+    background: linear-gradient(135deg, #ff4d6d, #8338ec)
+}
+
+.link-box:nth-child(even) {
+    background: linear-gradient(135deg, #3a86ff, #d69406)
+}
+
+.link-box:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .35)
+}
+
+/* LOGO NORMALIZATION */
+.box-logo {
+    width: 100%;
+    height: 100%;
+    max-height: 55px;
+    max-width: 140px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.link-box:hover .box-logo {
+    transform: scale(1.08);
+}
+
+.image-frame {
+    width: min(360px, 90vw);
+    aspect-ratio: 4/5;
+    border-radius: 24px;
+    overflow: hidden;
+    animation: float 4s ease-in-out infinite;
+    box-shadow: 0 0 25px #ff4d6d, 0 0 60px #3a86ff
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px)
+    }
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s
+}
+
+.image-frame:hover img {
+    transform: scale(1.08)
+}
+
+footer {
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 28px
+}
+
+.social-icons a,
+.social-icons button {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .25);
+    color: #fff;
+    font-size: 1.5rem;
+    transition: .35s;
+    cursor: pointer
+}
+
+.social-icons a:hover,
+.social-icons button:hover {
+    transform: translateY(-6px) rotate(8deg) scale(1.12);
+    background: #ffffff;
+    color: #333
+}
+
+@media(max-width:992px) {
+    .container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 35px
+    }
+
+    .links-container {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .left-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center
+    }
+    
+    .right-section {
+        justify-content: center; /* Re-centers the image on smaller screens when sections stack */
+        margin-bottom: 30px;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 20px
+    }
+
+    .links-container {
+        grid-template-columns: 1fr
+    }
+
+    .sub-heading {
+        font-size: 1.1rem
+    }
+
+    .social-icons {
+        gap: 16px;
+    }
+
+    .social-icons a,
+    .social-icons button {
+        width: 50px;
+        height: 50px;
+        text-decoration: none;
+    }
+}
+
+/* Brand hover colors */
+.social-icons a[title="WhatsApp"]:hover {
+    background: #25D366;
+    color: #fff;
+}
+
+.social-icons a[title="Instagram"]:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+    color: #fff
+}
+
+.social-icons a[title="Gmail"]:hover {
+    background: #EA4335;
+    color: #fff
+}
+
+#call-btn:hover {
+    background: #0A84FF;
+    color: #fff
+}
+
+.social-icons a,
+.social-icons a:link,
+.social-icons a:visited,
+.social-icons a:hover,
+.social-icons a:active {
+    text-decoration: none !important;
+    margin-top: 25px;
+}
+
+.futer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
